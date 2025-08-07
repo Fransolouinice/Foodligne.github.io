@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Food-Market</title>
+
+<link rel="icon" type="image/x-icon" href="title.jpg">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style> 
+         body { font-family: Arial, sans-serif; margin: 0; background: hsl(0, 0%, 97%); position: relative; }
+        header {  background: #16030f; color: #fff; padding: 1rem; text-align: center; }
+        nav {  background: #088373; padding: 0.5rem; text-align: center; }
+        nav a { color: #fff; margin: 0 1rem; text-decoration: none; text-align: center; }
+        .gallery { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 2rem 0; }
+        .dish-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; width: 250px; padding: 1rem; display: flex; flex-direction: column; align-items: center; }
+        .dish-card img { width: 200px; height: 150px; object-fit: cover; border-radius: 6px; }
+        .dish-info { margin: 1rem 0; text-align: center; }
+        .price { color: #009879; font-weight: bold; }
+        .order-btn { background: #22d9b4; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+        .order-btn:hover { background: #15b4a1; }
+        #orderModal, #contactModal { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; }
+        .modal-content { background: #fff; padding: 2rem; border-radius: 8px; min-width: 300px; }
+        .close { float: right; cursor: pointer; color: #888; font-size: 1.2rem; }
+        .contact-btn, .facebook-btn { margin: 1rem 0.5rem; padding: 0.5rem 1rem; border: none; border-radius: 4px; cursor: pointer; }
+        .contact-btn { background: #12cba6; color: #fff; }
+        .facebook-btn { background: #3a5ea8; color: #fff; }
+        .footer {
+             background: #000000; 
+             color: #fff;
+             padding: 5rem;    
+             text-align: center; ;         
+             width: 20%;
+             height: 20%;
+             }
+
+             h1{
+                text-align: center;
+             }
+.footer {
+  background-color: rgb(0, 56, 63);
+    color: #ffffff;
+    flex-direction: column;
+    position: fixed; flex-direction: row-reverse;
+    align-items: center;
+    padding: 5px;
+    position: relative;
+    bottom: 5%;
+    width: 100%;
+    
+}
+
+.social-icons img {
+    flex-direction: column-reverse;
+    width: 30px;
+    height: 30px;
+    margin: 0 10px;
+    transition: transform 0.3s ease;
+    transform: scale(1);
+}
+ .logo-container {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+strong {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+    justify-content: center;
+}
+h1 {
+    text-align: center;
+}
+p {
+    text-align: center;
+}
+strong:hover {
+    text-decoration: underline;
+}
+        @media (max-width: 600px) {
+            .gallery { flex-direction: column; align-items: center; }
+            .dish-card { width: 90vw; }
+            }
+            
+
+
+            header, nav { text-align: center; }
+
+
+
+    </style>
+
+</head>
+<body> 
+
+    
+    <header>
+        <h1> SANEY FOR FOOD <BR> Livraison de Nourriture Haïtienne  </h1>
+        <p>Commandez vos plats préférés en gourdes haïtiennes !</p>
+    </header>
+    <nav>
+        <a href="#galerie">Galerie</a>
+        <a href="#commande">Commander</a>
+      
+  </nav>
+    <!-- Pied de page avec WhatsApp et Facebook -->
+     
+    <section id="galerie" class="gallery">
+        <!-- Exemple de plat -->
+        <div class="dish-card" data-name="Griot" data-price="500">
+            <img src="Haitian-Griot-Recipe-9.jpg" alt="Griot">
+            <div class="dish-info">
+                <h3>Griot</h3>
+                <p>Porc frit servi avec bananes.</p>
+                <span class="price">500 HTG</span>
+            </div>
+            
+            <button class="order-btn" onclick="openOrderModal('Griot', 400)">Commander</button>
+        </div>
+        
+        <div class="dish-card" data-name="Tassot de Boeuf et du Riz Djon Djon"  data-price="400">
+            <img src="OIP.jpeg" alt="Riz Djon Djon">
+            <div class="dish-info">
+                <h3>Riz Djon Djon</h3>
+                <p>Boeuf frit, du riz et légumes.</p>
+                <span class="price">400 HTG</span>
+            </div>
+            <button class="order-btn" onclick="openOrderModal('Tassot de Boeuf', 225)">Commander</button>
+        </div><div class="dish-card" data-name="Griot" data-price="225">
+            <img src="eat 1.jpg" alt="Griot">
+            <div class="dish-info">
+                <h3>Hamburger</h3>
+                <p>De Boeufs et de frites .</p>
+                <span class="price">225 HTG</span>
+            </div>
+            <button class="order-btn" onclick="openOrderModal('Griot', 350)">Commander</button>
+        </div>
+        <div class="dish-card" data-name="de Boeufs et de frites"  data-price="350">
+            <img src="menm.jpg" alt="de Boeufs et de frites">
+            <div class="dish-info">
+                <h3>Riz Djon Djon</h3>
+                <p>Boeuf frit, du riz et légumes.</p>
+                <span class="price">350 HTG</span>
+            </div>
+            <button class="order-btn" onclick="openOrderModal('Tassot de Boeuf', 350)">Commander</button>
+        </div>
+         <div class="dish-card" data-name="Griot" data-price="350">
+            <img src="Haitian-Griot-Recipe-9.jpg" alt="Griot">
+            <div class="dish-info">
+                <h3>Griot</h3>
+                <p>Porc frit servi avec bananes.</p>
+                <span class="price">500 HTG</span>
+            </div>
+            <button class="order-btn" onclick="openOrderModal('Griot', 500)">Commander</button>
+        </div>
+        <div class="dish-card" data-name="frites "  data-price="350">
+            <img src="OIP.jpeg" alt="Frites de Boeuf et du poisson">
+            <div class="dish-info">
+                <h3>Frites</h3>
+                <p>Frites de Boeuf et du poisson.</p>
+                <span class="price">350 HTG</span>
+            </div>
+            <button class="order-btn" onclick="openOrderModal('Tassot de Boeuf', 800)">Commander</button>
+        </div>
+        <br>
+        <br>
+        <br>
+        
+           <footer class="footer">
+  <a><strong>Suivez-nous</strong></a>
+  <br>
+  <br>
+  <div class="social-icons" style="display: flex; 
+  justify-content: center; text-align: center; align-items: center;">
+    <br>
+    <br>
+    <br>
+    <a href="https://wa.me/50941405940?text= Bonjou mw ta renmn si pwodwi sa yo toujou disponib ?" target="_blank"> 
+    <img src="R.png" alt="WhatsApp" /> </a>
+    <br>
+    <a href="https://www.facebook.com/Collins.Saintilus" target="_blank"> <img src="facebook-fill-logo-icon-512x509-pxsfh8n2.png" alt="Facebook" /> </a>
+    <br>
+<a href="https://x.com/fransolouinice" target="_blank"> <img src="Twitter-X-Logo.png" alt="X" /> </a>
+    <br>
+    <a href="https://www.instagram.com/LouiniceFranso" target="_blank"> <img src="pipik.png" alt="Instagram" /> </a>
+    <br>
+    <a href="https://www.tiktok.com/@codeur6" target="_blank"> <img src="TikTok-logo-black-circle-transparent-glyph.png" alt="TikTok" /> </a>
+    
+</div>
+  <p>Creer par</p> 
+    <br> <strong>Louinice Franso</strong>
+<br> <p> Proprietaire <p> 
+<strong>Charles Stanles</strong>
+</footer>
+
+
+
+    <!-- Modal Commande -->
+    <div id="orderModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>Commander <span id="modalDishName"></span></h2>
+            <form id="orderForm">
+                <input type="hidden" id="dishNameInput" name="dishName">
+                <label>Quantité:
+                    <input type="number" name="quantity" id="quantityInput" value="1" min="1" required>
+                </label><br><br>
+                <label>Nom:
+                    <input type="text" name="customerName" required>
+                </label><br><br>
+                <label>Téléphone:
+                    <input type="tel" name="phone" required>
+                </label><br><br>
+                <label>Adresse:
+                    <input type="text" name="address" required>
+                </label><br><br>
+                <button type="submit" class="order-btn">Envoyer la commande</button>
+            </form>
+            <div id="orderSuccess" style="display:none;color:green;margin-top:1rem;">Commande envoyée !</div>
+        </div>
+    </div>
+
+    <!-- Modal Contact -->
+    <div id="contactModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeContactModal()">&times;</span>
+            <h2>Contactez-nous</h2>
+            <form id="contactForm">
+                <label>Nom:
+                    <input type="text" name="name" required>
+                </label><br><br>
+                <label>Email:
+                    <input type="email" name="email" required>
+                </label><br><br>
+                <label>Message:
+                    <textarea name="message" required></textarea>
+                </label><br><br>
+                <button type="submit" class="contact-btn">Envoyer</button>
+            </form>
+            <div id="contactSuccess" style="display:none;color:green;margin-top:1rem;">Message envoyé !</div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamique: Ouvrir/Fermer les modals
+        function openOrderModal(dish, price) {
+            document.getElementById('orderModal').style.display = 'flex';
+            document.getElementById('modalDishName').textContent = dish + " (" + price + " HTG)";
+            document.getElementById('dishNameInput').value = dish;
+            document.getElementById('quantityInput').value = 1;
+            document.getElementById('orderSuccess').style.display = 'none';
+        }
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+        function openContactModal() {
+            document.getElementById('contactModal').style.display = 'flex';
+            document.getElementById('contactSuccess').style.display = 'none';
+        }
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        // Dynamique: Soumission de commande (simulation)
+        document.getElementById('orderForm').onsubmit = function(e) {
+            e.preventDefault();
+            // Ici, vous pouvez envoyer la commande à un serveur avec fetch/AJAX
+            document.getElementById('orderSuccess').style.display = 'block';
+            setTimeout(closeOrderModal, 2000);
+        };
+
+        // Dynamique: Soumission de contact (simulation)
+        document.getElementById('contactForm').onsubmit = function(e) {
+            e.preventDefault();
+            // Ici, vous pouvez envoyer le message à un serveur avec fetch/AJAX
+            document.getElementById('contactSuccess').style.display = 'block';
+            setTimeout(closeContactModal, 2000);
+        };
+
+        // Fermer les modals en cliquant dehors
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('orderModal')) closeOrderModal();
+            if (event.target == document.getElementById('contactModal')) closeContactModal();
+        };
+    </script>
+</body>
+</html>
